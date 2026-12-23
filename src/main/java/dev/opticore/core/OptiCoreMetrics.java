@@ -23,6 +23,30 @@ public final class OptiCoreMetrics {
     public static final LongAdder BETTER_CAVES_COL_HITS = new LongAdder();
     public static final LongAdder BETTER_CAVES_COL_MISSES = new LongAdder();
     public static final AtomicInteger MEMORY_TRIMS = new AtomicInteger();
+    public static final AtomicInteger MMCSS_THREADS_BOOSTED = new AtomicInteger();
+    public static final LongAdder IDLE_BE_TICKS_SKIPPED = new LongAdder();
+    public static final LongAdder BE_LIGHT_CACHE_HITS = new LongAdder();
+    public static final LongAdder BE_LIGHT_CACHE_MISSES = new LongAdder();
+    public static final LongAdder SHADOW_CACHE_HITS = new LongAdder();
+    public static final LongAdder SHADOW_CACHE_MISSES = new LongAdder();
+    public static final LongAdder DEBUG_TEXT_CACHE_HITS = new LongAdder();
+    public static final LongAdder FULL_CUBE_SHAPES_CANONICALIZED = new LongAdder();
+    public static final LongAdder BUFFER_GEOMETRIC_GROWTHS = new LongAdder();
+    public static final LongAdder MCA_RENDERER_CACHE_HITS = new LongAdder();
+    public static final LongAdder ALEXSCAVES_BIOME_FAST_SKIPS = new LongAdder();
+    public static final LongAdder ASTIKOR_CART_THROTTLED = new LongAdder();
+    public static final LongAdder WETSAND_FAST_CHECKS = new LongAdder();
+    public static final LongAdder FAUNA_UNLOADED_SKIPS = new LongAdder();
+    public static final LongAdder SNOW_MODEL_CACHE_RESETS = new LongAdder();
+    public static final LongAdder FAUNA_SAMPLER_FAST_HITS = new LongAdder();
+    public static final LongAdder MODEL_DATA_FAST_SKIPS = new LongAdder();
+    public static final LongAdder RENDER_STAGE_SKIPS = new LongAdder();
+    public static final LongAdder GATHER_CAPS_SKIPS = new LongAdder();
+    public static final AtomicInteger BIOME_SYNC_LISTS_WRAPPED = new AtomicInteger();
+    public static final LongAdder BEES_CAPPED = new LongAdder();
+    public static final LongAdder CAVE_MONSTERS_CULLED = new LongAdder();
+    public static final LongAdder CAVE_SPAWNS_DENIED = new LongAdder();
+    public static final LongAdder AMBIENT_ENGINE_THROTTLED = new LongAdder();
 
     private OptiCoreMetrics() {}
 
@@ -44,7 +68,11 @@ public final class OptiCoreMetrics {
                 "[OptiCore] Heap=%d/%d MB | MSPT_EWMA=%.2f ms (PeakEWMA=%.2f ms, Max=%.1f ms, Spikes>50ms=%d, AI_step=%dx) | "
                         + "Intern=%.1f%% (%d/%d) | TerraBlenderCache=%.1f%% (%d/%d) | HybridAquaticFastSkip=%.1f%% (%d/%d) | "
                         + "SplineFast=%d | IdleDimSkipped=%d | MobAIThrottled=%d | ParticlesThrottled=%d | "
-                        + "StructPosDedup=%d | BetterCavesColHits=%d/%d | PostBakeClears=%d | MemTrims=%d",
+                        + "StructPosDedup=%d | BetterCavesColHits=%d/%d | PostBakeClears=%d | MemTrims=%d | "
+                        + "MMCSS=%d | IdleBESkip=%d | BELightHits=%d/%d | ShadowHits=%d/%d | DebugCacheHits=%d | BufGrow=%d | "
+                        + "McaRendererHits=%d | AcBiomeSkips=%d | AstikorThrottled=%d | WetSandFast=%d | FaunaUnloadedSkips=%d | SnowCacheResets=%d | FaunaSamplerFast=%d | "
+                        + "ForgeModelDataSkips=%d | ForgeStageSkips=%d | ForgeCapsSkips=%d | "
+                        + "BiomeSyncWrapped=%d | BeesCapped=%d | CaveCulled=%d | CaveDenied=%d | AmbientThrottled=%d",
                 usedMb, maxMb,
                 AdaptiveBudgetState.getMsptEwma(),
                 AdaptiveBudgetState.getPeakEwmaMs(),
@@ -62,7 +90,30 @@ public final class OptiCoreMetrics {
                 BETTER_CAVES_COL_HITS.sum(),
                 BETTER_CAVES_COL_HITS.sum() + BETTER_CAVES_COL_MISSES.sum(),
                 MODELS_CACHE_CLEARED.get(),
-                MEMORY_TRIMS.get()
+                MEMORY_TRIMS.get(),
+                MMCSS_THREADS_BOOSTED.get(),
+                IDLE_BE_TICKS_SKIPPED.sum(),
+                BE_LIGHT_CACHE_HITS.sum(),
+                BE_LIGHT_CACHE_HITS.sum() + BE_LIGHT_CACHE_MISSES.sum(),
+                SHADOW_CACHE_HITS.sum(),
+                SHADOW_CACHE_HITS.sum() + SHADOW_CACHE_MISSES.sum(),
+                DEBUG_TEXT_CACHE_HITS.sum(),
+                BUFFER_GEOMETRIC_GROWTHS.sum(),
+                MCA_RENDERER_CACHE_HITS.sum(),
+                ALEXSCAVES_BIOME_FAST_SKIPS.sum(),
+                ASTIKOR_CART_THROTTLED.sum(),
+                WETSAND_FAST_CHECKS.sum(),
+                FAUNA_UNLOADED_SKIPS.sum(),
+                SNOW_MODEL_CACHE_RESETS.sum(),
+                FAUNA_SAMPLER_FAST_HITS.sum(),
+                MODEL_DATA_FAST_SKIPS.sum(),
+                RENDER_STAGE_SKIPS.sum(),
+                GATHER_CAPS_SKIPS.sum(),
+                BIOME_SYNC_LISTS_WRAPPED.get(),
+                BEES_CAPPED.sum(),
+                CAVE_MONSTERS_CULLED.sum(),
+                CAVE_SPAWNS_DENIED.sum(),
+                AMBIENT_ENGINE_THROTTLED.sum()
         );
     }
 }

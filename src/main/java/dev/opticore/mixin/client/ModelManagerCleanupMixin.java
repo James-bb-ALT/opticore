@@ -3,6 +3,7 @@ package dev.opticore.mixin.client;
 import dev.opticore.OptiCoreMod;
 import dev.opticore.config.OptiCoreConfig;
 import dev.opticore.core.OptiCoreMetrics;
+import dev.opticore.core.SnowRealMagicCacheReset;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -20,6 +21,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ModelManagerCleanupMixin {
     @Inject(method = "apply", at = @At("RETURN"))
     private void opticore$cleanupBakeryCaches(@Coerce Object reloadState, ProfilerFiller profiler, CallbackInfo ci) {
+        if (OptiCoreConfig.ENABLE_SNOW_REAL_MAGIC_CACHE_RESET.get()) {
+            SnowRealMagicCacheReset.resetCachedModels();
+        }
         if (!OptiCoreConfig.ENABLE_POST_BAKE_CLEANUP.get() || !(reloadState instanceof ModelReloadStateAccessor stateAcc)) {
             return;
         }
