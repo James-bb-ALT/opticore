@@ -1,0 +1,42 @@
+package dev.opticore.mixin.compat;
+
+import dev.opticore.config.OptiCoreConfig;
+import dev.opticore.core.OptiCoreMetrics;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
+
+/**
+ * Prevents FaunaEngine's SpawnCondition$NearbyBlock from loading unloaded chunks via getBlockState().
+ */
+@Pseudo
+@Mixin(targets = "net.magister.liberanimalium.spawn.SpawnCondition$NearbyBlock", remap = false)
+public abstract class FaunaEngineNearbyBlockMixin {
+    @Redirect(
+            method = "test(Lnet/magister/liberanimalium/spawn/SpawnContext;)Z",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/server/level/ServerLevel;m_8055_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;",
+                    remap = false
+            ),
+            remap = false,
+            require = 0
+    )
+    private BlockState opticore$guardNearbyBlockState(ServerLevel level, BlockPos pos) {
+        if (!OptiCoreConfig.ENABLE_FAUNA_ENGINE_CHUNK_GUARD.get()) {
+            return level.getBlockState(pos);
+        }
+        LevelChunk chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk == null) {
+            OptiCoreMetrics.FAUNA_UNLOADED_SKIPS.increment();
+            return Blocks.VOID_AIR.defaultBlockState();
+        }
+        return chunk.getBlockState(pos);
+    }
+}
